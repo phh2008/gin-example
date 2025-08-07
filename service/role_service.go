@@ -67,7 +67,7 @@ func (a *RoleService) AssignPermission(ctx context.Context, assign model.RoleAss
 	// 获取角色
 	role, _ := a.roleDao.GetById(ctx, assign.RoleId)
 	if role.Id == 0 {
-		return result.Failure[any]("角色不存在")
+		return result.FailMsg[any]("角色不存在")
 	}
 	// 获取权限列表(权限列表为空表示要清空权限)
 	permList := a.permissionDao.FindByIdList(assign.PermIdList)

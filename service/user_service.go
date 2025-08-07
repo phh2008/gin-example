@@ -47,14 +47,14 @@ func (a *UserService) ListPage(ctx context.Context, req model.UserListReq) *resu
 func (a *UserService) CreateByEmail(ctx context.Context, email model.UserEmailRegister) *result.Result[model.UserModel] {
 	user := a.userDao.GetByEmail(ctx, email.Email)
 	if user.Id > 0 {
-		return result.Failure[model.UserModel]("email 已存在")
+		return result.FailMsg[model.UserModel]("email 已存在")
 	}
 	pwd, err := bcrypt.GenerateFromPassword([]byte(email.Password), 1)
 	if err != nil {
 		logger.Errorf("生成密码出错：%s", err.Error())
 		return result.Error[model.UserModel](err)
 	}
-	
+
 	user = entity.UserEntity{
 		Email:    email.Email,
 		RealName: email.Email,
@@ -66,7 +66,7 @@ func (a *UserService) CreateByEmail(ctx context.Context, email model.UserEmailRe
 	user, err = a.userDao.Add(ctx, user)
 	if err != nil {
 		logger.Errorf("创建用户出错：%s", err.Error())
-		return result.Failure[model.UserModel]("创建用户出错")
+		return result.FailMsg[model.UserModel]("创建用户出错")
 	}
 	var userModel model.UserModel
 	copier.Copy(&userModel, &user)
@@ -77,11 +77,11 @@ func (a *UserService) CreateByEmail(ctx context.Context, email model.UserEmailRe
 func (a *UserService) LoginByEmail(ctx context.Context, loginModel model.UserLoginModel) *result.Result[string] {
 	user := a.userDao.GetByEmail(ctx, loginModel.Email)
 	if user.Id == 0 {
-		return result.Failure[string]("用户或密码错误")
+		return result.FailMsg[string]("用户或密码错误")
 	}
 	err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(loginModel.Password))
 	if err != nil {
-		return result.Failure[string]("用户或密码错误")
+		return result.FailMsg[string]("用户或密码错误")
 	}
 	// 生成token
 	userClaims := xjwt.UserClaims{}
@@ -101,7 +101,7 @@ func (a *UserService) AssignRole(ctx context.Context, userRole model.AssignRoleM
 	err := a.userDao.SetRole(ctx, userRole.UserId, userRole.RoleCode)
 	if err != nil {
 		logger.Errorf("db update error: %s", err.Error())
-		return result.Failure[any]("分配角色出错")
+		return result.FailMsg[any]("分配角色出错")
 	}
 	// 更新casbin中的用户与角色关系
 	uid := strconv.FormatInt(userRole.UserId, 10)
@@ -118,7 +118,7 @@ func (a *UserService) DeleteById(ctx context.Context, id int64) *result.Result[a
 	err := a.userDao.DeleteById(ctx, id)
 	if err != nil {
 		logger.Errorf("delete error: %s", err.Error())
-		return result.Failure[any]("刪除出错")
+		return result.FailMsg[any]("刪除出错")
 	}
 	// 清除 casbin 中用户信息
 	_, err = a.enforcer.DeleteRolesForUser(strconv.FormatInt(id, 10))

@@ -26,19 +26,19 @@ func TestAesGcm(t *testing.T) {
 		t.Error(err)
 	}
 	t.Log("加密：", cipherText)
-	
+
 	plainText, err := aesGcm.DecryptBase64(cipherText)
 	if err != nil || string(plainText) != string(originPlainText) {
 		t.Error(err)
 	}
 	t.Log("解密：", string(plainText))
-	
+
 	cipherText, err = aesGcm.EncryptBase64WithIV(originPlainText)
 	if err != nil {
 		t.Error(err)
 	}
 	t.Log("加密WithIV：", cipherText)
-	
+
 	plainText, err = aesGcm.DecryptBase64WithIV(cipherText)
 	if err != nil || string(plainText) != string(originPlainText) {
 		t.Error(err)

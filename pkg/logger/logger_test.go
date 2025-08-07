@@ -31,7 +31,7 @@ func TestLogger(t *testing.T) {
 func TestWrapLogger(t *testing.T) {
 	var config = config.NewConfig("../../config")
 	NewLogger(config)
-	
+
 	Debugf("wrap debugF message %s %s %s", "aa", "bb", "cc")
 	Infof("wrap infoF message")
 	Warnf("wrap warnF message")

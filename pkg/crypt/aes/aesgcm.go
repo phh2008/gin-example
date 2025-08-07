@@ -29,12 +29,12 @@ func (obj *GCM) encrypt(plainText []byte, withIV bool) ([]byte, error) {
 	if len(obj.Key) != 16 && len(obj.Key) != 24 && len(obj.Key) != 32 {
 		return nil, crypt.ErrKeyLength
 	}
-	
+
 	block, err := aes.NewCipher(obj.Key)
 	if err != nil {
 		return nil, err
 	}
-	
+
 	gcm, err := cipher.NewGCM(block)
 	if err != nil {
 		return nil, err
@@ -45,14 +45,14 @@ func (obj *GCM) encrypt(plainText []byte, withIV bool) ([]byte, error) {
 			return nil, err
 		}
 	}
-	
+
 	var cipherText []byte
 	if withIV {
 		cipherText = gcm.Seal(obj.IV, obj.IV, plainText, nil)
 	} else {
 		cipherText = gcm.Seal(nil, obj.IV, plainText, nil)
 	}
-	
+
 	return cipherText, nil
 }
 
@@ -94,7 +94,7 @@ func (obj *GCM) decrypt(cipherText []byte, withIV bool) ([]byte, error) {
 	if len(cipherText) < aes.BlockSize {
 		return nil, crypt.ErrCipherText
 	}
-	
+
 	block, err := aes.NewCipher(obj.Key)
 	if err != nil {
 		return nil, err
@@ -109,7 +109,7 @@ func (obj *GCM) decrypt(cipherText []byte, withIV bool) ([]byte, error) {
 			return nil, err
 		}
 	}
-	
+
 	var plainText []byte
 	if withIV {
 		iv, cipherText := cipherText[:gcm.NonceSize()], cipherText[gcm.NonceSize():]
@@ -120,7 +120,7 @@ func (obj *GCM) decrypt(cipherText []byte, withIV bool) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	
+
 	return plainText, err
 }
 

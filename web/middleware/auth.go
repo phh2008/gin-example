@@ -1,6 +1,8 @@
 package middleware
 
 import (
+	"time"
+	
 	"com.example/example/model/result"
 	"com.example/example/pkg/common"
 	"com.example/example/pkg/exception"
@@ -8,7 +10,6 @@ import (
 	"com.example/example/pkg/xjwt"
 	"github.com/casbin/casbin/v2"
 	"github.com/gin-gonic/gin"
-	"time"
 )
 
 // Auth 权限中间件

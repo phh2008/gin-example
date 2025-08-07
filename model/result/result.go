@@ -1,15 +1,15 @@
 package result
 
 import (
-	"com.example/example/pkg/exception"
 	"errors"
-	"github.com/gin-gonic/gin"
 	"net/http"
 	"time"
+
+	"com.example/example/pkg/exception"
+	"github.com/gin-gonic/gin"
 )
 
 const success = "200"
-const fail = "500"
 
 type Result[T any] struct {
 	Code      string `json:"code"`      // 响应码，200表示成功，其它为失败
@@ -31,8 +31,11 @@ func Fail[T any]() *Result[T] {
 	return Error[T](exception.SysError)
 }
 
-func Failure[T any](msg string) *Result[T] {
-	return &Result[T]{Code: fail, Message: msg, TimeStamp: time.Now().UnixMilli()}
+func FailMsg[T any](msg string) *Result[T] {
+	if msg == "" {
+		msg = exception.SysError.Message
+	}
+	return &Result[T]{Code: exception.SysError.Code, Message: msg, TimeStamp: time.Now().UnixMilli()}
 }
 
 func Error[T any](err error) *Result[T] {
@@ -42,7 +45,7 @@ func Error[T any](err error) *Result[T] {
 		var t T
 		return New(ex.Code, ex.Message, t)
 	}
-	return Failure[T](err.Error())
+	return FailMsg[T](err.Error())
 }
 
 func New[T any](code string, msg string, data T) *Result[T] {

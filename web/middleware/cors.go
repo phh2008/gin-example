@@ -1,11 +1,12 @@
 package middleware
 
 import (
+	"strings"
+	"time"
+	
 	"com.example/example/pkg/config"
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
-	"strings"
-	"time"
 )
 
 // Cors 跨域请求

@@ -112,7 +112,7 @@ func (a *UserController) DeleteById(ctx *gin.Context) {
 	idStr := ctx.Param("id")
 	id, err := strconv.ParseInt(idStr, 10, 64)
 	if err != nil {
-		result.Failure[any]("参数错误").Response(ctx)
+		result.FailMsg[any]("参数错误").Response(ctx)
 		return
 	}
 	a.userService.DeleteById(ctx, id).Response(ctx)

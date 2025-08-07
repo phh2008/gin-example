@@ -139,12 +139,12 @@ func newZapLog(config *config.Config) *zap.Logger {
 			enc.AppendInt64(int64(d) / 1000000)
 		},
 	})
-	
+
 	// 记录什么级别的日志
 	level := zap.LevelEnablerFunc(func(lvl zapcore.Level) bool {
 		return lvl >= levelMap[strings.ToLower(config.Log.Level)]
 	})
-	
+
 	// 获取 info、error日志文件的io.Writer 抽象 getWriter() 在下方实现
 	writer := zapcore.NewMultiWriteSyncer(zapcore.AddSync(os.Stdout), zapcore.AddSync(getWriter(config)))
 	// 如果info、debug、error分文件记录，就创建多个 writer

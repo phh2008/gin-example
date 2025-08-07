@@ -117,7 +117,7 @@ func (k *KeyPair) EncryptByPrivateKey(src []byte) (dst []byte, err error) {
 	if len(src) == 0 {
 		return
 	}
-	
+
 	if !openssl.RSA.IsPrivateKey(k.privateKey) {
 		err = invalidPrivateKeyError()
 		return
@@ -143,7 +143,7 @@ func (k *KeyPair) DecryptByPublicKey(src []byte) (dst []byte, err error) {
 	if len(src) == 0 {
 		return
 	}
-	
+
 	if !openssl.RSA.IsPublicKey(k.publicKey) {
 		err = invalidPublicKeyError()
 		return

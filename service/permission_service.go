@@ -42,7 +42,7 @@ func (a *PermissionService) Add(ctx context.Context, perm model.PermissionModel)
 	res, err := a.permissionDao.Add(ctx, permission)
 	if err != nil {
 		logger.Errorf("添加权限资源失败，%s", err.Error())
-		return result.Failure[entity.PermissionEntity]("添加权限资源失败")
+		return result.FailMsg[entity.PermissionEntity]("添加权限资源失败")
 	}
 	return result.Ok(res)
 }
@@ -59,7 +59,7 @@ func (a *PermissionService) Update(ctx context.Context, perm model.PermissionMod
 	res, err := a.permissionDao.Update(ctx, permission)
 	if err != nil {
 		logger.Errorf("更新权限资源失败，%s", err.Error())
-		return result.Failure[*entity.PermissionEntity]("更新权限资源失败")
+		return result.FailMsg[*entity.PermissionEntity]("更新权限资源失败")
 	}
 	// 获取角色与资源列表,比如：[[systemAdmin /api/v1/user/list get] [guest /api/v1/user/list get]]
 	perms, _ := a.enforcer.GetFilteredPolicy(1, oldPerm.Url, oldPerm.Action)

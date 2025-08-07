@@ -1,17 +1,17 @@
 package middleware
 
 import (
-	"com.example/example/model/result"
-	"com.example/example/pkg/exception"
-	"com.example/example/pkg/logger"
 	"errors"
-	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
+	"log/slog"
 	"net"
 	"net/http/httputil"
 	"os"
 	"runtime/debug"
 	"strings"
+
+	"com.example/example/model/result"
+	"github.com/gin-gonic/gin"
+	"github.com/spf13/cast"
 )
 
 // GinRecovery recover 掉项目可能出现的panic，并使用zap记录相关日志
@@ -32,29 +32,19 @@ func GinRecovery(stack bool) gin.HandlerFunc {
 				}
 				httpRequest, _ := httputil.DumpRequest(c.Request, false)
 				if brokenPipe {
-					logger.S().Error(c.Request.URL.Path,
-						zap.Any("error", err),
-						zap.String("request", string(httpRequest)),
-					)
+					slog.Error("recover", "path", c.Request.URL.Path, "error", err, "request", string(httpRequest))
 					// If the connection is dead, we can't write a status to it.
 					_ = c.Error(err.(error)) // nolint: errcheck
 					c.Abort()
 					return
 				}
 				if stack {
-					logger.S().Error("[Recovery from panic]",
-						zap.Any("error", err),
-						zap.String("request", string(httpRequest)),
-						zap.String("stack", string(debug.Stack())),
-					)
+					slog.Error("recover", "error", err, "request", string(httpRequest), "stack", string(debug.Stack()))
 				} else {
-					logger.S().Error("[Recovery from panic]",
-						zap.Any("error", err),
-						zap.String("request", string(httpRequest)),
-					)
+					slog.Error("recover", "error", err, "request", string(httpRequest))
 				}
 				//c.AbortWithStatus(http.StatusInternalServerError)
-				result.Error[any](exception.SysError).Response(c)
+				result.FailMsg[string](cast.ToString(err)).Response(c)
 				c.Abort()
 			}
 		}()
