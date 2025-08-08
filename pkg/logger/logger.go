@@ -1,14 +1,15 @@
 package logger
 
 import (
-	"com.example/example/pkg/config"
-	"github.com/natefinch/lumberjack"
-	"go.uber.org/zap"
-	"go.uber.org/zap/zapcore"
 	"io"
 	"os"
 	"strings"
 	"time"
+
+	"com.example/example/pkg/config"
+	"github.com/natefinch/lumberjack"
+	"go.uber.org/zap"
+	"go.uber.org/zap/zapcore"
 )
 
 var log *zap.Logger = zap.L()

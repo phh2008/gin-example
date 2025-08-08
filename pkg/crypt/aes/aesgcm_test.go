@@ -1,8 +1,9 @@
 package aes
 
 import (
-	"com.example/example/util"
 	"testing"
+
+	"com.example/example/util"
 )
 
 var idWork32 = func() string { return util.RandStr(32) }

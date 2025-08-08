@@ -1,10 +1,11 @@
 package rsa
 
 import (
-	"com.example/example/pkg/crypt/openssl"
 	"crypto"
-	"github.com/stretchr/testify/assert"
 	"testing"
+
+	"com.example/example/pkg/crypt/openssl"
+	"github.com/stretchr/testify/assert"
 )
 
 func TestRsa_EncryptWithPublicKey(t *testing.T) {

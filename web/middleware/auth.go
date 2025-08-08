@@ -2,7 +2,7 @@ package middleware
 
 import (
 	"time"
-	
+
 	"com.example/example/model/result"
 	"com.example/example/pkg/common"
 	"com.example/example/pkg/exception"

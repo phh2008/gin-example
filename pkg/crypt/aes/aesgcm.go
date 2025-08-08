@@ -1,10 +1,11 @@
 package aes
 
 import (
-	"com.example/example/pkg/crypt"
 	"crypto/aes"
 	"crypto/cipher"
 	"encoding/base64"
+
+	"com.example/example/pkg/crypt"
 )
 
 // GCM aes gcm

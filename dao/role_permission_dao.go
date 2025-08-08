@@ -1,8 +1,9 @@
 package dao
 
 import (
-	"com.example/example/entity"
 	"context"
+
+	"com.example/example/entity"
 	"gorm.io/gorm"
 )
 

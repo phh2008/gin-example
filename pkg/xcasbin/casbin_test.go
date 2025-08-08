@@ -1,11 +1,12 @@
 package xcasbin
 
 import (
+	"fmt"
+	"testing"
+
 	"com.example/example/pkg/config"
 	"com.example/example/pkg/orm"
-	"fmt"
 	"github.com/casbin/casbin/v2"
-	"testing"
 )
 
 var enforcer *casbin.Enforcer

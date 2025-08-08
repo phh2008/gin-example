@@ -1,10 +1,11 @@
 package orm
 
 import (
+	"fmt"
+
 	"com.example/example/model"
 	"com.example/example/pkg/config"
 	"com.example/example/util"
-	"fmt"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"

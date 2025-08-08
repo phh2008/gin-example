@@ -1,11 +1,12 @@
 package main
 
 import (
+	"flag"
+	"log/slog"
+
 	"com.example/example/pkg/config"
 	"com.example/example/pkg/logger"
-	"flag"
 	"go.uber.org/zap/exp/zapslog"
-	"log/slog"
 )
 
 // @title						示例API

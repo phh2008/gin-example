@@ -1,24 +1,25 @@
 package app
 
 import (
-	"com.example/example/pkg/config"
-	"com.example/example/web/middleware"
-	"com.example/example/web/router"
 	"context"
 	"errors"
 	"fmt"
-	"github.com/gin-gonic/gin"
-	"github.com/gin-gonic/gin/binding"
-	"github.com/google/wire"
-	"github.com/gookit/validate"
-	"github.com/gookit/validate/locales/zhcn"
-	"gorm.io/gorm"
 	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
+
+	"com.example/example/pkg/config"
+	"com.example/example/web/middleware"
+	"com.example/example/web/router"
+	"github.com/gin-gonic/gin"
+	"github.com/gin-gonic/gin/binding"
+	"github.com/google/wire"
+	"github.com/gookit/validate"
+	"github.com/gookit/validate/locales/zhcn"
+	"gorm.io/gorm"
 )
 
 var ServerSet = wire.NewSet(wire.Struct(new(Server), "*"), NewGin)

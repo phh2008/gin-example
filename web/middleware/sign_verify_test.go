@@ -1,10 +1,11 @@
 package middleware
 
 import (
-	"com.example/example/pkg/config"
 	"fmt"
 	"testing"
 	"time"
+
+	"com.example/example/pkg/config"
 )
 
 // TestCreateSign 测试生成签名

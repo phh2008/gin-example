@@ -1,11 +1,12 @@
 package xjwt
 
 import (
-	"com.example/example/pkg/config"
 	"fmt"
-	"github.com/cristalhq/jwt/v5"
 	"testing"
 	"time"
+
+	"com.example/example/pkg/config"
+	"github.com/cristalhq/jwt/v5"
 )
 
 // 生成 token

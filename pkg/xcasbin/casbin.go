@@ -1,12 +1,13 @@
 package xcasbin
 
 import (
+	"path/filepath"
+
 	"com.example/example/pkg/config"
 	"com.example/example/pkg/logger"
 	"github.com/casbin/casbin/v2"
 	gormadapter "github.com/casbin/gorm-adapter/v3"
 	"gorm.io/gorm"
-	"path/filepath"
 )
 
 func NewCasbin(db *gorm.DB) *casbin.Enforcer {

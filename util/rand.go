@@ -1,10 +1,11 @@
 package util
 
 import (
-	"github.com/google/uuid"
 	"math/rand"
 	"strconv"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 var src = rand.NewSource(time.Now().UnixNano())

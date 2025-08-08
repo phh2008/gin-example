@@ -1,8 +1,9 @@
 package xjwt
 
 import (
-	"com.example/example/pkg/config"
 	"encoding/json"
+
+	"com.example/example/pkg/config"
 	"github.com/cristalhq/jwt/v5"
 )
 

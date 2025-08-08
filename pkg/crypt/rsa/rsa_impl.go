@@ -2,12 +2,13 @@ package rsa
 
 import (
 	"bytes"
-	"com.example/example/pkg/crypt/openssl"
 	"crypto"
 	"crypto/rand"
 	"crypto/rsa"
 	"fmt"
 	"math/big"
+
+	"com.example/example/pkg/crypt/openssl"
 )
 
 var (

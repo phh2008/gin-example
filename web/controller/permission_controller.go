@@ -1,10 +1,11 @@
 package controller
 
 import (
+	"errors"
+
 	"com.example/example/model"
 	"com.example/example/model/result"
 	"com.example/example/service"
-	"errors"
 	"github.com/gin-gonic/gin"
 )
 

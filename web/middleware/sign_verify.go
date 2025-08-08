@@ -2,22 +2,23 @@ package middleware
 
 import (
 	"bytes"
-	"com.example/example/model/result"
-	"com.example/example/pkg/config"
-	"com.example/example/pkg/exception"
-	"com.example/example/pkg/logger"
 	"crypto/md5"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
-	"github.com/gin-gonic/gin"
-	"github.com/spf13/cast"
 	"io"
 	"reflect"
 	"sort"
 	"strconv"
 	"strings"
 	"time"
+
+	"com.example/example/model/result"
+	"com.example/example/pkg/config"
+	"com.example/example/pkg/exception"
+	"com.example/example/pkg/logger"
+	"github.com/gin-gonic/gin"
+	"github.com/spf13/cast"
 )
 
 const signKey = "sign"

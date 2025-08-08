@@ -1,10 +1,11 @@
 package logger
 
 import (
-	"com.example/example/pkg/config"
 	"fmt"
-	"go.uber.org/zap"
 	"testing"
+
+	"com.example/example/pkg/config"
+	"go.uber.org/zap"
 )
 
 // TestZap zap 日志框架
