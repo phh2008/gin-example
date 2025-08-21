@@ -2,6 +2,11 @@ package types
 
 import "time"
 
+// Ptr 转换为指针类型
+func Ptr[T any](v T) *T {
+	return &v
+}
+
 // IntPtr returns a pointer to the int value passed.
 func IntPtr(v int) *int {
 	return &v
